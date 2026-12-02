@@ -54,7 +54,7 @@ def main() -> int:
     if found.get("Cách chạy") is not None and "```" not in text.split("Cách chạy", 1)[-1]:
         infos.append("mục “Cách chạy” nên có khối lệnh ``` để người khác copy")
     if not re.search(r"(?i)\b(val|test|chưa thấy|held.?out)\b", measure):
-        infos.append("mục 4 nên nói rõ số đo trên tập nào (test/val) và tập đó tách thế nào")
+        infos.append("mục 4 nên nói rõ số đo là trên test và test được tách thế nào")
     if len(re.findall(r"!\[", measure)) < 1:
         infos.append("mục 4 nên có ảnh ví dụ model sai (![...](docs/...))")
     big = [p for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts and p.stat().st_size > 50e6]

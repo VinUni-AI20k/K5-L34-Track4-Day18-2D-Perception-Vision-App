@@ -242,7 +242,7 @@ svg text{font-family:var(--f-body)}
         <i style="background:var(--s6)">4</i><span><b>App dùng model</b>, có demo</span>
         <i style="background:var(--s8)">5</i><span><b>REPORT.md</b> kể lại cả hành trình</span>
       </div>
-      <div class="free"><span>Không bắt buộc công nghệ nào.</span><span class="pill" style="--c:var(--s7);--ct:var(--s7t)">trang 4 có công thức cho vài công cụ</span></div>
+      <div class="free"><span>Không bắt buộc công nghệ nào.</span><span class="pill" style="--c:var(--s7);--ct:var(--s7t)">mục Train có công thức cho vài công cụ</span></div>
     </div>
     <svg class="journey" viewBox="0 0 560 470" role="img" aria-label="Hành trình bảy chặng, bấm để mở">
       <path class="flow" d="M70 70 C 220 40, 330 40, 480 80 S 470 200, 330 220 S 80 230, 90 330 S 260 440, 480 400" fill="none" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
@@ -349,8 +349,8 @@ svg text{font-family:var(--f-body)}
       <div style="display:flex;gap:calc(var(--u)*.8);align-items:center;margin-top:calc(var(--u)*.9)"><button class="btn" id="sCopy">Copy vào REPORT</button><div class="score" id="sScore"></div></div></div>
     <div class="body c3" style="gap:calc(var(--u)*1.1)">
       <div class="card tint"><h4>Vì sao cần một con số?</h4><p class="small">Không có thước đo thì "model tốt hơn" chỉ là cảm giác. Con số cũng nói metric nào quan trọng: app cảnh báo an toàn cần <b>recall</b> cao (đừng bỏ sót); app tính tiền cần <b>precision</b> cao (đừng tính nhầm).</p></div>
-      <div class="card tint"><h4>Chọn metric theo cái giá của lỗi</h4><p class="small">Bỏ sót đắt hơn báo nhầm → recall. Báo nhầm đắt hơn → precision. Cả hai ngang nhau → F1 hoặc mAP. Đếm → sai số đếm trung bình mỗi ảnh.</p></div>
-      <div class="card tint"><h4>Ngưỡng là của bạn</h4><p class="small">Không có ngưỡng đúng cho cả lớp. Một app nhắc ngồi thẳng lưng có thể chấp nhận 0.7; một app báo người ngã cần cao hơn nhiều. Viết lý do vào REPORT.</p></div>
+      <div class="card tint"><h4>Chọn metric theo cái giá của lỗi</h4><p class="small">Bỏ sót đắt hơn báo nhầm → recall. Báo nhầm đắt hơn → precision. Cả hai ngang nhau → F1 ở một ngưỡng; so hai detector → mAP. Segmentation → mask IoU. Keypoints → sai số vị trí hoặc OKS. Đếm → MAE: trung bình |đếm − thật| mỗi ảnh.</p></div>
+      <div class="card tint"><h4>Ngưỡng là của bạn</h4><p class="small">Không có ngưỡng đúng cho cả lớp. Một app nhắc ngồi thẳng lưng có thể chấp nhận recall 0.7; một app báo người ngã cần recall cao hơn nhiều. Viết lý do vào REPORT.</p></div>
     </div>
   </div>
 </section>
@@ -367,7 +367,7 @@ svg text{font-family:var(--f-body)}
     #task .cost{letter-spacing:.15em;color:var(--s1)}
   </style>
   <div class="head"><div><div class="kick"><b>1</b>Ý tưởng</div><h2>Cùng một ảnh, năm kiểu đầu ra. App cần kiểu nào?</h2>
-    <p class="lede">Chọn kiểu đơn giản nhất đủ cho app. Mỗi bậc lên (nhãn ảnh → box → mask) làm việc gán nhãn đắt hơn nhiều.</p></div></div>
+    <p class="lede">Chọn kiểu đơn giản nhất đủ cho app. Đi từ nhãn cả ảnh sang box rồi sang mask, công gán nhãn tăng lên nhiều.</p></div></div>
   <div class="body c12">
     <div class="col">
       <div class="tabs chips" id="taskTabs"></div>
@@ -424,7 +424,7 @@ svg text{font-family:var(--f-body)}
     #collect .meter i{display:block;height:100%;background:var(--s2);width:0;transition:width .3s}
   </style>
   <div class="head"><div><div class="kick"><b>2</b>Dữ liệu</div><h2>Ít ảnh mà đa dạng tốt hơn nhiều ảnh giống nhau.</h2>
-    <p class="lede">Kéo thanh trượt để xem dataset của bạn được chia thế nào. "Nguồn" là một video, một buổi chụp, một địa điểm: mọi ảnh của một nguồn phải nằm cùng một phía.</p></div></div>
+    <p class="lede">Kéo thanh trượt để xem dataset của bạn được chia thế nào. "Nguồn" là một video, một buổi chụp, một địa điểm: mọi ảnh của cùng một nguồn phải nằm trong cùng một split.</p></div></div>
   <div class="body c2">
     <div class="col">
       <div class="range"><span>Số nguồn</span><input type="range" id="cSrc" min="1" max="12" value="5"><output id="cSrcO">5</output></div>
@@ -433,7 +433,7 @@ svg text{font-family:var(--f-body)}
       <div class="range"><span>Vật mỗi ảnh</span><input type="range" id="cObj" min="1" max="10" value="2"><output id="cObjO">2</output></div>
       <div class="bins"><div class="bin train"><b id="cTr">0</b><span>train · <i id="cTrS"></i></span></div><div class="bin val"><b id="cVa">0</b><span>val · <i id="cVaS"></i></span></div><div class="bin test"><b id="cTe">0</b><span>test · <i id="cTeS"></i></span></div></div>
       <div class="warns" id="cWarn"></div>
-      <p class="toy">Chia theo nguồn, khoảng 70 / 15 / 15. Vật mỗi class tính như thể các class chia đều; thực tế hiếm khi đều, nên đếm lại sau khi gán nhãn.</p>
+      <p class="toy">Chia theo nguồn, khoảng 70 / 15 / 15. Vật mỗi class tính như thể các class chia đều; thực tế hiếm khi đều, nên đếm lại sau khi gán nhãn. Chia split trước, rồi mới augmentation, và chỉ augmentation trên train.</p>
     </div>
     <div class="col">
       <div class="card div"><span class="lbl">Đa dạng: tick những gì dataset của bạn có</span>
@@ -482,7 +482,7 @@ svg text{font-family:var(--f-body)}
     #label .flow span{background:var(--board);border:1px solid var(--line);border-radius:.45em;padding:.25em .6em}
     #label .flow b{color:var(--s3)}
   </style>
-  <div class="head"><div><div class="kick"><b>3</b>Nhãn</div><h2>Nhãn nháp từ model lớn luôn có lỗi. Bạn tìm được cả 4 không?</h2>
+  <div class="head"><div><div class="kick"><b>3</b>Nhãn</div><h2>Nhãn nháp từ model lớn gần như luôn có lỗi. Bạn tìm được cả 4 không?</h2>
     <p class="lede">Nhãn cần có: <b style="color:var(--s5)">mu</b> (đội mũ bảo hộ) và <b style="color:var(--s2)">khong_mu</b>. Bấm vào box sai, hoặc vào chỗ thiếu box.</p></div></div>
   <div class="body c31">
     <div class="col">
@@ -508,7 +508,7 @@ svg text{font-family:var(--f-body)}
     #format .bugs{display:flex;flex-direction:column;gap:.35em}
   </style>
   <div class="head"><div><div class="kick"><b>3</b>Nhãn</div><h2>Kéo chuột để vẽ một box. Cùng một box, mỗi tool ghi một kiểu.</h2>
-    <p class="lede">Ảnh 640 × 480. Bug định dạng không làm code báo lỗi: nó chỉ làm model học sai, và mAP thấp mà không ai biết vì sao.</p></div></div>
+    <p class="lede">Ảnh 640 × 480. Nhiều bug định dạng không làm code báo lỗi: model vẫn train, chỉ học sai, và mAP thấp mà không ai biết vì sao. Luôn vẽ nhãn lên ảnh để kiểm.</p></div></div>
   <div class="body c12">
     <div class="col">
       <div class="canvas"><svg class="fig" id="fmSvg" viewBox="0 0 640 480" role="img" aria-label="Vẽ box trên ảnh 640 × 480"></svg></div>
@@ -526,7 +526,7 @@ svg text{font-family:var(--f-body)}
         <label class="check"><input type="checkbox" id="fmBugCenter"><span>Ghi góc trái trên, tool đọc như tâm (xywh ↔ cxcywh)</span></label>
         <label class="check"><input type="checkbox" id="fmBugSwap"><span>Ảnh dọc bị xoay khi đọc (EXIF), nhãn thì không</span></label>
       </div><p class="small" id="fmBugMsg" style="margin:.6em 0 0"></p></div>
-      <div class="callout"><b class="k">Classification</b>Không có file nhãn: mỗi class một thư mục, <code>train/meo/…jpg</code>, <code>train/cho/…jpg</code>.</div>
+      <div class="callout"><b class="k">Classification</b>Với Ultralytics hoặc torchvision ImageFolder, không cần file nhãn: mỗi class một thư mục, <code>train/meo/…jpg</code>, <code>train/cho/…jpg</code>.</div>
     </div>
   </div>
 </section>
@@ -548,11 +548,11 @@ svg text{font-family:var(--f-body)}
       </div>
       <div class="chips" id="trInit"><button class="chip on" data-v="pre">Fine-tune từ weights có sẵn</button><button class="chip" data-v="scratch">Train từ đầu (random)</button><button class="chip" data-v="aug">Fine-tune + augmentation mạnh</button></div>
       <div class="plot"><svg class="fig" id="trSvg" viewBox="0 0 760 330" role="img" aria-label="Đường cong loss và mAP theo epoch"></svg></div>
-      <p class="toy" style="margin:0">Số minh hoạ từ một mô hình đồ chơi, không phải kết quả thật. Hình dạng đường cong là thứ cần nhớ.</p>
+      <p class="toy" style="margin:0">Số minh hoạ từ một mô phỏng, không phải kết quả thật. Hình dạng đường cong là thứ cần nhớ.</p>
     </div>
     <div class="col">
       <div class="card read"><span class="lbl">Đọc đồ thị</span><div id="trRead"></div></div>
-      <div class="callout warn"><b class="k">Thật, đo trong lab này</b>Fine-tune YOLO26n, 3 epoch trên CPU: score cao nhất 0.003, không vẽ được box nào. 30 epoch: test mAP50 0.26. Không phải code hỏng: là warm-up.</div>
+      <div class="callout warn"><b class="k">Thật, đo trong lab này</b>Fine-tune YOLO26n, 3 epoch trên CPU: score cao nhất 0.003, không vẽ được box nào. 30 epoch: test mAP50 0.26. Không phải code hỏng: 3 epoch vẫn nằm trọn trong giai đoạn warm-up mặc định (<code>warmup_epochs=3</code>), model chưa kịp học.</div>
       <div class="callout"><b class="k">Chọn epoch thế nào</b>Đừng chọn bằng tập test. Lấy epoch tốt nhất trên <b>val</b> (Ultralytics tự giữ <code>best.pt</code> theo val).</div>
     </div>
   </div>
@@ -580,7 +580,7 @@ print(metrics.box.map50, metrics.box.map)
 
 r = model(<span class="s">"anh.jpg"</span>)[<span class="n">0</span>]                    <span class="c"># dùng trong app</span>
 <span class="k">for</span> b <span class="k">in</span> r.boxes: print(r.names[int(b.cls)], float(b.conf))</pre>
-      <div class="side"><div class="card tint"><h4>Hợp khi</h4><p class="small">Detection, segmentation, keypoint với nhãn định dạng YOLO.</p></div>
+      <div class="side"><div class="card tint"><h4>Hợp khi</h4><p class="small">Detection, segmentation, keypoint với nhãn định dạng YOLO. Đổi task thì đổi cả định dạng nhãn (pose cần <code>kpt_shape</code> trong data.yaml) và cách đọc kết quả trong app.</p></div>
         <div class="callout"><b class="k">data.yaml</b><code>path</code>, <code>train</code>, <code>val</code>, <code>test</code>, <code>names</code>. Đường dẫn tuyệt đối cho Colab đỡ lỗi.</div></div>
     </div>
     <div class="rc" data-r="torchvision · classification (fine-tune)">
@@ -597,7 +597,7 @@ opt = torch.optim.AdamW(m.parameters(), lr=<span class="n">3e-4</span>)
         loss = torch.nn.functional.cross_entropy(m(x), y)
         opt.zero_grad(); loss.backward(); opt.step()</pre>
       <div class="side"><div class="card tint"><h4>Hợp khi</h4><p class="small">Mỗi ảnh một nhãn: loại rác, lá bệnh hay khoẻ, món ăn. Gán nhãn nhanh nhất: chỉ cần chia thư mục.</p></div>
-        <div class="callout"><b class="k">Nhớ</b>Thêm vòng đo trên <code>data/val</code> mỗi epoch, giữ model tốt nhất theo val.</div></div>
+        <div class="callout"><b class="k">Nhớ</b>Thêm vòng đo trên <code>data/val</code> mỗi epoch (<code>m.eval()</code> + <code>torch.no_grad()</code>, rồi <code>m.train()</code> lại), lưu checkpoint tốt nhất theo val và dùng nó để đo test.</div></div>
     </div>
     <div class="rc" data-r="Hugging Face · classification / detection">
 <pre class="code"><span class="k">from</span> transformers <span class="k">import</span> AutoImageProcessor, AutoModelForImageClassification
@@ -622,10 +622,10 @@ model = AutoModelForImageClassification.from_pretrained(
     </div>
     <div class="rc" data-r="Không train · zero-shot so sánh">
       <div class="card"><h3>Model zero-shot là baseline, không phải bài nộp</h3>
-        <p>YOLO-World, Grounding DINO, CLIP, SAM có thể chạy với câu prompt, không cần train. Dùng chúng để:</p>
+        <p>YOLO-World, Grounding DINO, CLIP, SAM 3 nhận text prompt, không cần train (SAM và SAM 2 nhận point hoặc box). Dùng chúng để:</p>
         <ul class="t"><li>làm <b>nhãn nháp</b> (rồi sửa tay);</li><li>làm <b>baseline</b>: model bạn train có hơn zero-shot không, trên cùng tập test? Kết quả nào cũng là một phát hiện đáng viết.</li></ul></div>
       <div class="side"><div class="callout bad"><b class="k">Không đạt</b>App chỉ gọi model zero-shot, không train gì: thiếu mục "model bạn tự train".</div>
-        <div class="callout ok"><b class="k">Bonus</b>Bảng so sánh công bằng: zero-shot vs model của bạn, cùng tập test, cùng ngưỡng.</div></div>
+        <div class="callout ok"><b class="k">Bonus</b>Bảng so sánh công bằng: zero-shot vs model của bạn, cùng tập test; ngưỡng của mỗi model chọn riêng trên val.</div></div>
     </div>
   </div>
 </section>
@@ -654,7 +654,7 @@ model = AutoModelForImageClassification.from_pretrained(
           <tr><td>s_model</td><td>yolo26s</td><td class="n">0.68</td><td class="n">–</td><td class="n">95</td></tr>
           <tr class="sel"><td>final</td><td>more_night + yolo26n</td><td class="n">0.66</td><td class="n">0.58</td><td class="n">38</td></tr>
         </tbody></table>
-      <p class="toy" style="margin:0">Bảng ví dụ. Cột test chỉ điền một lần, cho model đã chốt bằng val. Một file CSV hoặc bảng trong REPORT là đủ làm log.</p>
+      <p class="toy" style="margin:0">Bảng ví dụ. Cột test chỉ điền một lần, cho model đã chốt bằng val. File CSV do tool ghi ra (ví dụ <code>results.csv</code>) hoặc output của lệnh đo là đủ làm log; bảng gõ tay thì chưa.</p>
       <div class="callout"><b class="k">Vì sao chọn final là n chứ không phải s?</b>s cao hơn 0.02 trên val nhưng chậm gấp 2.5 lần; app chạy webcam cần &lt; 50 ms. Lý do như vậy đáng điểm hơn một con số cao.</div>
     </div>
     <div class="col q" id="expQuiz"></div>
@@ -671,7 +671,7 @@ model = AutoModelForImageClassification.from_pretrained(
     #measure .grid3 span{font-size:calc(var(--u)*.95);color:var(--ink3)}
   </style>
   <div class="head"><div><div class="kick"><b>5</b>Đo</div><h2>Một model, nhiều con số: tuỳ bạn đặt ngưỡng confidence ở đâu.</h2>
-    <p class="lede">Mỗi chấm là một dự đoán, xếp theo confidence. <b style="color:var(--ok)">Xanh</b> = trúng một vật thật, <b style="color:var(--bad)">đỏ</b> = báo nhầm. 24 vật thật trong tập test. Kéo ngưỡng.</p></div></div>
+    <p class="lede">Mỗi chấm là một dự đoán, xếp theo confidence. <b style="color:var(--ok)">Xanh</b> = trúng một vật thật, <b style="color:var(--bad)">đỏ</b> = báo nhầm. 24 vật thật trong tập test. Với detection, &ldquo;trúng&rdquo; nghĩa là đúng class và IoU với box thật ≥ 0.5. Kéo ngưỡng.</p></div></div>
   <div class="body c31">
     <div class="col">
       <div class="range"><span>Ngưỡng conf</span><input type="range" id="msT" min="0.05" max="0.95" step="0.01" value="0.5"><output id="msTO"></output></div>
@@ -681,8 +681,8 @@ model = AutoModelForImageClassification.from_pretrained(
     <div class="col">
       <div class="card"><div class="stats"><div class="stat"><b id="msP"></b><span>precision = TP / (TP + FP)</span></div><div class="stat"><b id="msR"></b><span>recall = TP / số vật thật</span></div></div></div>
       <div class="card tint" id="msWhich"></div>
-      <div class="callout"><b class="k">mAP</b>Tóm cả đường cong thành một số: tốt để so hai model, không nói app nên đặt ngưỡng nào. App chạy ở <b>một</b> ngưỡng: báo P và R ở ngưỡng đó.</div>
-      <p class="toy" style="margin:0">Dữ liệu đồ chơi, cố định.</p>
+      <div class="callout"><b class="k">mAP</b>AP tóm cả đường cong của một class thành một số; mAP là trung bình qua các class (mAP50: IoU ≥ 0.5; mAP50-95: trung bình qua IoU 0.5 → 0.95). Ghi rõ biến thể. Nó tốt để so hai model, không nói app nên đặt ngưỡng nào. App chạy ở <b>một</b> ngưỡng: báo P và R ở ngưỡng đó.</div>
+      <p class="toy" style="margin:0">Dữ liệu minh hoạ, cố định.</p>
     </div>
   </div>
 </section>
@@ -705,7 +705,7 @@ model = AutoModelForImageClassification.from_pretrained(
   <div class="body c2">
     <div class="types" id="erTypes"></div>
     <div class="col"><div class="card det" id="erDet" style="flex:1"></div>
-      <div class="callout ok"><b class="k">REPORT mục 4</b>2–4 ảnh sai thật của model bạn, mỗi ảnh một câu: loại lỗi gì, đoán vì sao. Cách nhanh: chạy model trên test, xếp ảnh theo số lỗi, xem 8 ảnh tệ nhất.</div></div>
+      <div class="callout ok"><b class="k">REPORT mục 4</b>2–4 ảnh sai thật của model bạn, mỗi ảnh một câu: loại lỗi gì, đoán vì sao. Cách nhanh: chạy model trên val, xếp ảnh theo số lỗi, xem 8 ảnh tệ nhất. Ảnh sai trên test chỉ xem sau khi đã chốt model, để viết REPORT, không để chỉnh tiếp.</div></div>
   </div>
 </section>
 
@@ -737,8 +737,8 @@ model = AutoModelForImageClassification.from_pretrained(
     #app .arch{background:var(--tint);border-radius:calc(var(--u)*.9);overflow:hidden}
     #app pre.code{font-size:calc(var(--u)*.95);flex:1;min-height:0}
   </style>
-  <div class="head"><div><div class="kick"><b>6</b>App</div><h2>Model chỉ trả về box và số. App biến chúng thành một quyết định cho người dùng.</h2>
-    <p class="lede">Mọi app đều có ba lớp. Lớp giữa (luật) là nơi ý tưởng của bạn sống: đếm, so ngưỡng, đo khoảng cách, nhớ qua nhiều frame. Chọn một hình thức app để xem khung code.</p></div></div>
+  <div class="head"><div><div class="kick"><b>6</b>App</div><h2>Model chỉ trả về box, mask, keypoint và số. App biến chúng thành một quyết định cho người dùng.</h2>
+    <p class="lede">Hầu hết app có ba lớp. Lớp giữa (luật) là nơi ý tưởng của bạn sống: đếm, so ngưỡng, đo khoảng cách, nhớ qua nhiều frame. Chọn một hình thức app để xem khung code.</p></div></div>
   <div class="body c12">
     <div class="col">
       <div class="arch"><svg class="fig" viewBox="0 0 520 300" role="img" aria-label="Ba lớp: model, luật, giao diện">
@@ -774,7 +774,7 @@ model = AutoModelForImageClassification.from_pretrained(
   <div class="body c31">
     <div class="col">
       <div class="ctl"><div class="range"><span>Bật sau N frame</span><input type="range" id="lgN" min="1" max="8" value="1"><output id="lgNO"></output></div>
-        <div class="range"><span>Tắt sau M frame trống</span><input type="range" id="lgM" min="1" max="8" value="1"><output id="lgMO"></output></div></div>
+        <div class="range"><span>Tắt sau M frame liền không thấy</span><input type="range" id="lgM" min="1" max="8" value="1"><output id="lgMO"></output></div></div>
       <div class="tl"><svg class="fig" id="lgSvg" viewBox="0 0 760 250" role="img" aria-label="Dòng thời gian: thực tế, model, cảnh báo"></svg></div>
       <pre class="code" style="font-size:calc(var(--u)*.95)"><span class="k">def</span> <span class="n">update</span>(seen):            <span class="c"># gọi mỗi frame, seen = model có thấy không</span>
     S[<span class="s">"on_run"</span>]  = S[<span class="s">"on_run"</span>] + <span class="n">1</span> <span class="k">if</span> seen <span class="k">else</span> <span class="n">0</span>
@@ -786,8 +786,8 @@ model = AutoModelForImageClassification.from_pretrained(
     <div class="col">
       <div class="card"><div class="stats"><div class="stat"><b id="lgFlip"></b><span>lần cảnh báo bật/tắt</span></div><div class="stat"><b id="lgFalse"></b><span>frame báo khi không có ai</span></div><div class="stat"><b id="lgLag"></b><span>frame trễ khi người vào</span></div></div></div>
       <div class="card tint" id="lgRead"></div>
-      <div class="callout"><b class="k">Cùng ý tưởng</b>Đếm: lấy trung vị số vật trong 10 frame gần nhất. Tracking (<code>model.track</code>) cho mỗi vật một id, để "đếm người đi qua vạch" không đếm một người hai lần.</div>
-      <p class="toy" style="margin:0">Chuỗi frame đồ chơi, cố định.</p>
+      <div class="callout"><b class="k">Cùng ý tưởng</b>Đếm: lấy trung vị số vật trong 10 frame gần nhất. Tracking (<code>model.track</code>) cho mỗi vật một id; đếm id khi nó đi qua vạch thì không đếm một người hai lần (id vẫn có thể nhảy khi bị che).</div>
+      <p class="toy" style="margin:0">Chuỗi frame minh hoạ, cố định.</p>
     </div>
   </div>
 </section>
@@ -888,7 +888,7 @@ model = AutoModelForImageClassification.from_pretrained(
     #submit .ring{width:calc(var(--u)*7);height:calc(var(--u)*7)}
   </style>
   <div class="head"><div><div class="kick"><b>8</b>Nộp</div><h2>Trước khi dán link vào LMS.</h2>
-    <p class="lede">Tick được nhớ trên máy bạn. Cuối cùng chạy <code>python verify.py</code>: nó chỉ kiểm tra REPORT, con số và demo, không quan tâm bạn dùng công nghệ gì.</p></div></div>
+    <p class="lede">Các ô bạn tick được lưu trên máy bạn. Cuối cùng chạy <code>python verify.py</code>: nó chỉ kiểm tra sơ bộ REPORT, con số và demo, không quan tâm bạn dùng công nghệ gì. Qua verify không có nghĩa số đo đúng: người chấm vẫn xem log và cách chia.</p></div></div>
   <div class="body c21">
     <div class="col"><div class="cl" id="sbList"></div></div>
     <div class="col">
@@ -899,7 +899,7 @@ model = AutoModelForImageClassification.from_pretrained(
 <span class="r">FAIL</span>  mục “Đo trung thực” chưa có con số nào
 <span class="r">FAIL</span>  không thấy demo: thêm ảnh/GIF/video vào docs/
 <span class="y">INFO</span>  mục 4 nên có ảnh ví dụ model sai</pre>
-      <div class="callout"><b class="k">File lớn</b>Repo không nhận file &gt; 50 MB. Dataset, video, weights lớn: Google Drive, Hugging Face Hub, hoặc GitHub Release; dán link vào REPORT.</div>
+      <div class="callout"><b class="k">File lớn</b>GitHub cảnh báo file &gt; 50 MB và chặn file &gt; 100 MB; lab này yêu cầu mỗi file &lt; 50 MB. Dataset, video, weights lớn: Google Drive, Hugging Face Hub, hoặc GitHub Release; dán link vào REPORT.</div>
     </div>
   </div>
 </section>
@@ -992,10 +992,10 @@ $$("pre.term,pre.code").forEach(p=>{if(p.closest("#rcBody")||p.classList.contain
 
 /* ================= brief ================= */
 const REQ=[
- {c:"s2",t:"Dataset của bạn",d:"Ảnh bạn tự chụp, quay, screenshot, vẽ, hoặc tuyển chọn; rồi tự gán nhãn. Được dựa trên dataset công khai nếu bạn thêm phần của mình và ghi nguồn, license.",g:"142 ảnh từ 6 buổi chụp ở 3 cổng, gán nhãn nháp bằng YOLO-World rồi sửa tay 45 phút; 30 ảnh test của cổng thứ 3 gán tay hoàn toàn. Data card có nguồn, số lượng, license, cách làm mờ biển số.",w:"Tải một dataset Kaggle, chia lại, ghi \"dataset của nhóm\". (Trần 50.)"},
+ {c:"s2",t:"Dataset của bạn",d:"Ảnh bạn tự chụp, quay, screenshot, vẽ, hoặc tuyển chọn; rồi tự gán nhãn. Được dựa trên dataset công khai nếu bạn thêm phần của mình và ghi rõ phần nào tự làm, phần nào tải về, nguồn, license.",g:"142 ảnh từ 6 buổi chụp ở 3 cổng, gán nhãn nháp bằng YOLO-World rồi sửa tay 45 phút; 30 ảnh test của cổng thứ 3 gán tay hoàn toàn. Data card có nguồn, số lượng, license, cách làm mờ biển số.",w:"Tải một dataset Kaggle, chia lại, ghi \"dataset của nhóm\". (Trần 50.)"},
  {c:"s4",t:"Model bạn tự train",d:"Train từ đầu hoặc fine-tune trên dataset của bạn, bằng framework nào cũng được. Chỉ chạy model pretrained không đủ.",g:"Fine-tune yolo26n 60 epoch, imgsz 640; chọn n vì app chạy webcam trên laptop. Log: results.csv và thư mục runs/.",w:"App gọi thẳng YOLO-World với prompt \"helmet\", không train gì."},
  {c:"s5",t:"Đo trung thực",d:"Đo trên dữ liệu model chưa thấy khi train và khi chọn cấu hình. Một con số, kèm ví dụ model sai và mức tin cậy của con số.",g:"Test: 30 ảnh, 71 vật, cổng chưa thấy. Recall khong_mu 0.74, precision 0.81 ở conf 0.4. Bỏ sót chủ yếu người ở xa (ảnh 4, 9). Chỉ 1 cổng → số này có thể lạc quan với cổng khác.",w:"\"mAP 0.95\" lấy từ val, và val là frame ngẫu nhiên của cùng các video train."},
- {c:"s6",t:"App dùng model, có demo",d:"Web, mobile, bot, CLI, game, phần cứng. Làm nhiều hơn vẽ box: đếm, cảnh báo, đo, quyết định. Demo: GIF, video, ảnh, hoặc link.",g:"Gradio: tải video cổng → bảng số xe không mũ theo phút + cảnh báo khi > 5/phút; GIF 30 giây trong docs/ có cả một ca sai.",w:"Notebook in ra ảnh có box. Không có demo."},
+ {c:"s6",t:"App dùng model, có demo",d:"Web, mobile, bot, CLI, game, phần cứng. Làm nhiều hơn vẽ box: đếm, cảnh báo, đo, quyết định. Demo: GIF, video, ảnh, hoặc link.",g:"Gradio: tải video cổng → tracking, đếm mỗi xe một lần khi qua vạch → bảng số xe có người không đội mũ theo phút + cảnh báo khi > 5 xe/phút; GIF 30 giây trong docs/ có cả một ca sai.",w:"Notebook in ra ảnh có box. Không có demo."},
  {c:"s8",t:"REPORT.md",d:"Theo khung 8 mục có sẵn. Cuối report là lệnh để người khác chạy lại.",g:"Mỗi mục 3–8 câu, có số, có ảnh lỗi, có lệnh copy được; verify.py báo ĐỦ ĐỂ NỘP.",w:"Mục 4 viết \"model khá tốt\". Mục cách chạy trống."},
 ];
 (function(){const L=$("#reqList"),D=$("#reqDetail");
@@ -1010,7 +1010,7 @@ const REQ=[
 const PLACES=["Trường lớp","Đường phố","Nhà, bếp","Vườn, nông trại","Thể thao","Cửa hàng, kệ","Bàn học, giấy tờ"];
 const TASKS={cls:"Classification",det:"Detection",seg:"Segmentation",kpt:"Pose / keypoint",ocr:"OCR / ghép"};
 const IDEAS=[
- ["Đếm xe máy không đội mũ","Đường phố","det",2,"bảo vệ cổng trường","video cổng vào giờ tan học, 3 buổi khác nhau","recall của khong_mu"],
+ ["Đếm xe máy có người không đội mũ","Đường phố","det",2,"bảo vệ cổng trường","video cổng vào giờ tan học, 3 buổi khác nhau","recall của khong_mu"],
  ["Chỗ đỗ xe trống","Trường lớp","det",2,"sinh viên tìm chỗ gửi xe","ảnh bãi xe từ một góc cao, nhiều giờ trong ngày","sai số đếm chỗ trống mỗi ảnh"],
  ["Phân loại rác tái chế","Nhà, bếp","cls",1,"thùng rác thông minh ở căng tin","chai, lon, giấy, hộp xốp chụp trên nhiều nền","accuracy theo từng loại, nhất là loại hay nhầm"],
  ["Tính tiền khay cơm căng tin","Cửa hàng, kệ","det",2,"thu ngân căng tin","khay cơm chụp từ trên xuống, nhiều bữa","số khay tính đúng tiền / tổng"],
@@ -1024,7 +1024,7 @@ const IDEAS=[
  ["Vết nứt tường","Trường lớp","seg",2,"bảo trì toà nhà","ảnh tường quanh trường, có và không có nứt","IoU vùng nứt, recall ảnh có nứt"],
  ["Nước đọng sau mưa","Đường phố","seg",2,"người đi xe máy","ảnh mặt đường sau mưa ở nhiều nơi","IoU vùng nước"],
  ["Đếm trứng, bánh, linh kiện","Nhà, bếp","det",1,"bếp, xưởng nhỏ","khay vật chụp từ trên, xếp dày và thưa","sai số đếm mỗi khay"],
- ["Bài viết tay sạch / bẩn","Bàn học, giấy tờ","cls",1,"giáo viên chấm vở","trang vở chụp bằng điện thoại","accuracy, nhầm lẫn giữa hai lớp"],
+ ["Bài viết tay sạch / bẩn","Bàn học, giấy tờ","cls",1,"giáo viên chấm vở","trang vở chụp bằng điện thoại","accuracy, confusion matrix giữa hai class"],
  ["Đếm khuẩn lạc","Vườn, nông trại","det",3,"phòng thí nghiệm sinh học","ảnh đĩa petri (xin của lab)","sai số đếm mỗi đĩa"],
  ["Game điều khiển bằng tư thế","Thể thao","kpt",2,"người chơi ở nhà","webcam, 4 tư thế điều khiển","độ trễ và tỉ lệ nhận đúng lệnh"],
  ["Ra vào lớp: đếm người qua cửa","Trường lớp","det",2,"lớp trưởng điểm danh","video cửa lớp (bạn cùng lớp, có đồng ý)","sai số đếm người vào/ra"],
@@ -1071,9 +1071,9 @@ function syncSentence(){
 
 /* ================= task tabs ================= */
 const TINFO={
- cls:["Classification","một nhãn cho cả ảnh","chia ảnh vào thư mục theo class","★","rác tái chế, lá bệnh, món ăn","accuracy, accuracy theo class, confusion matrix"],
+ cls:["Classification","một nhãn cho cả ảnh","chia ảnh vào thư mục theo class","★","rác tái chế, lá bệnh, món ăn","accuracy, precision và recall theo class, confusion matrix"],
  det:["Detection","box + class + confidence cho mỗi vật","vẽ box quanh từng vật (hoặc auto-label rồi sửa)","★★","đếm, kiểm kê, cảnh báo theo vùng","precision, recall, mAP50"],
- seg:["Segmentation","mask từng pixel của mỗi vật","vẽ polygon; SAM giúp từ một box hoặc một điểm","★★★","đo diện tích, % hư hỏng, tách nền","mask IoU, mAP50 (mask)"],
+ seg:["Segmentation","mask từng pixel (của mỗi vật, hoặc của mỗi class)","vẽ polygon; SAM giúp từ một box hoặc một điểm","★★★","đo diện tích, % hư hỏng, tách nền","mask IoU, mAP50 (mask)"],
  kpt:["Keypoint / pose","toạ độ các điểm (khớp, góc, đầu kim)","chấm từng điểm theo thứ tự cố định","★★★","đếm động tác, góc khớp, đọc đồng hồ kim","OKS / mAP pose, sai số góc"],
  ocr:["OCR / ghép model","chuỗi ký tự trong vùng đã tìm","box vùng chữ + gõ chuỗi đúng","★★★","biển số, đồng hồ số, nhãn sản phẩm","tỉ lệ đọc đúng cả chuỗi"],
 };
@@ -1123,7 +1123,7 @@ const DIV=["Sáng và tối","Gần và xa","Nhiều góc chụp","Nền khác n
     const lg=el("g",{},svg);[["train","train"],["val","val"],["test","test"]].forEach(([k,t],i)=>{el("rect",{x:x0+i*110,y:y0+dy*V-8,width:16,height:16,rx:4,fill:COL[k]},lg);el("text",{x:x0+i*110+24,y:y0+dy*V+5,"font-size":14,fill:"var(--ink2)"},lg,t)});
     if(!a){$("#spLeak").textContent="–";$("#spMsg").textContent="Chọn một cách chia.";return}
     $("#spLeak").textContent=leaks+" / "+tests;$("#spLeak").style.color=leaks?"var(--bad)":"var(--ok)";
-    $("#spMsg").innerHTML=mode==="rand"?`Chia ngẫu nhiên theo ảnh: <b>${leaks}</b> ảnh test có frame gần như giống hệt trong train. Số đo test sẽ đẹp hơn thực tế.`:"Chia theo nguồn: 0 rò rỉ. Test là một cảnh model chưa từng thấy, đúng điều app sẽ gặp."}
+    $("#spMsg").innerHTML=mode==="rand"?`Chia ngẫu nhiên theo ảnh: <b>${leaks}</b> ảnh test có frame gần như giống hệt trong train. Số đo test sẽ đẹp hơn thực tế.`:"Chia theo nguồn: không video nào nằm ở hai split. Test là một cảnh model chưa từng thấy, gần với điều app sẽ gặp. Với dataset thật, vẫn kiểm ảnh trùng giữa các nguồn."}
   $("#spRand").onclick=()=>{mode="rand";$("#spRand").classList.remove("ghost");$("#spSrc").classList.add("ghost");draw()};
   $("#spSrc").onclick=()=>{mode="src";$("#spSrc").classList.remove("ghost");$("#spRand").classList.add("ghost");draw()};
   $("#spShuffle").onclick=()=>{seed=(seed*7+3)%9973;draw()};draw();
@@ -1174,7 +1174,7 @@ const DIV=["Sáng và tối","Gần và xa","Nhiều góc chụp","Nền khác n
     $("#fmYolo").textContent=yl;$("#fmYolo").classList.toggle("bad",bn||bc||bs);
     const p=[x1/W,y1/H,x2/W,y1/H,x2/W,y2/H,x1/W,y2/H].map(v=>v.toFixed(2)).join(" ");$("#fmSeg").textContent="0 "+p;
     let ghost=null,msg="Bật một bug để xem nhãn bị hiểu sai thế nào.";
-    if(bn){msg="Toạ độ > 1: Ultralytics cảnh báo và <b>bỏ qua</b> nhãn này. Ảnh thành ảnh nền; model học rằng không có mèo ở đây.";}
+    if(bn){msg="Toạ độ > 1: Ultralytics cảnh báo <i>ignoring corrupt image/label</i> và <b>bỏ cả ảnh</b> khỏi train. Lỗi chỉ hiện một dòng warning, dễ trôi mất; dataset của bạn nhỏ đi mà không ai biết.";}
     else if(bc){ghost=[x1-w/2,y1-hh/2,w,hh];msg="Tool đọc góc trái trên như tâm: box lệch nửa chiều rộng và nửa chiều cao. mAP50 thấp mà không có lỗi nào được báo.";}
     else if(bs){ghost=[cy*W,cx*H,nh*W,nw*H];ghost=[ghost[0]-ghost[2]/2,ghost[1]-ghost[3]/2,ghost[2],ghost[3]];msg="Ảnh điện thoại có cờ xoay EXIF. Tool gán nhãn hiển thị ảnh đã xoay, script train đọc ảnh chưa xoay: box rơi vào chỗ khác. Vẽ nhãn lên ảnh rồi xem lại sẽ thấy ngay.";}
     if(ghost)el("rect",{x:ghost[0],y:ghost[1],width:ghost[2],height:ghost[3],fill:"none",stroke:"var(--bad)","stroke-width":3,"stroke-dasharray":"8 6"},svg);
@@ -1206,11 +1206,11 @@ const DIV=["Sáng và tối","Gần và xa","Nhiều góc chụp","Nền khác n
     el("text",{x:X1-6,y:y(loss(150,p))-8,"text-anchor":"end","font-size":13,fill:"var(--s4)"},svg,"train loss");el("text",{x:X1-6,y:y(val(150,n,p))-8,"text-anchor":"end","font-size":13,fill:"var(--s5)","font-weight":700},svg,"val mAP50");
     const e0=p.o+n/p.od;let t=[];
     t.push(`<p>Epoch ${E}: val mAP50 <b>${ve.toFixed(2)}</b>; tốt nhất <b>${bv.toFixed(2)}</b> ở epoch ${best}.</p>`);
-    if(E<=5)t.push(`<p>Đang trong warm-up: learning rate còn rất nhỏ, head mới chưa học gì. Nếu dừng ở đây bạn sẽ nghĩ model hỏng.</p>`);
+    if(E<=5)t.push(`<p>Đang trong warm-up: learning rate tăng dần từ rất nhỏ, model mới bắt đầu học. Nếu dừng ở đây bạn sẽ nghĩ model hỏng.</p>`);
     else if(E>e0+5&&ve<bv-.01)t.push(`<p>Val đi xuống sau epoch ${best} trong khi train loss vẫn giảm: <b>overfit</b>. Thêm dữ liệu, thêm augmentation, hoặc dừng sớm (<code>patience</code>).</p>`);
     else if(ve>bv-.01&&E>20)t.push(`<p>Đường val đã gần phẳng. Thêm epoch không giúp nhiều; thêm <b>dữ liệu đa dạng</b> mới giúp.</p>`);
-    if(init==="scratch")t.push(`<p>Từ đầu: với ${n} ảnh, trần thấp và lên chậm. Fine-tune dùng lại những gì backbone đã học trên hàng triệu ảnh.</p>`);
-    if(init==="aug")t.push(`<p>Augmentation mạnh làm lên chậm hơn một chút nhưng overfit muộn hơn nhiều.</p>`);
+    if(init==="scratch")t.push(`<p>Từ đầu: với ${n} ảnh, trần thấp và lên chậm. Fine-tune dùng lại những gì backbone pretrained đã học trên dataset lớn.</p>`);
+    if(init==="aug")t.push(`<p>Augmentation mạnh làm lên chậm hơn một chút nhưng overfit muộn hơn nhiều. Augmentation sai kiểu (lật ảnh có chữ, xoay biển báo) có thể làm hại; kiểm trên val.</p>`);
     $("#trRead").innerHTML=t.join("")}
   $$("#trInit .chip").forEach(b=>b.onclick=()=>{init=b.dataset.v;$$("#trInit .chip").forEach(x=>x.classList.toggle("on",x===b));draw()});
   ["trN","trE"].forEach(id=>$("#"+id).addEventListener("input",draw));draw();
@@ -1255,18 +1255,18 @@ const DIV=["Sáng và tối","Gần và xa","Nhiều góc chụp","Nền khác n
     el("text",{x:PX1+24,y:PY1+78,"font-size":14,fill:"var(--ink2)"},svg,`4 vật thật không có dự đoán nào:`);
     el("text",{x:PX1+24,y:PY1+100,"font-size":14,fill:"var(--ink2)"},svg,`recall không bao giờ quá ${(20/G).toFixed(2)}.`);
     $("#msTP").textContent=TP;$("#msFP").textContent=FP;$("#msFN").textContent=FN;$("#msP").textContent=fmt(P);$("#msR").textContent=fmt(R);
-    $("#msWhich").innerHTML=t<.3?`<span class="lbl">Ngưỡng thấp</span><p class="small">Hợp cho app <b>an toàn</b> (báo người ngã, thiếu mũ): bỏ sót đắt hơn báo nhầm. Đổi lại người dùng thấy nhiều cảnh báo giả.</p>`:t>.65?`<span class="lbl">Ngưỡng cao</span><p class="small">Hợp khi báo nhầm đắt (tự động tính tiền, tự động phạt). Đổi lại bỏ sót nhiều; báo rõ recall trong REPORT.</p>`:`<span class="lbl">Ngưỡng giữa</span><p class="small">Cân bằng, hợp cho <b>đếm</b>: báo nhầm và bỏ sót bù trừ một phần. Chọn ngưỡng trên <b>val</b>, rồi giữ nguyên khi đo test.</p>`}
+    $("#msWhich").innerHTML=t<.3?`<span class="lbl">Ngưỡng thấp</span><p class="small">Hợp cho app <b>an toàn</b> (báo người ngã, thiếu mũ): bỏ sót đắt hơn báo nhầm. Đổi lại người dùng thấy nhiều cảnh báo giả.</p>`:t>.65?`<span class="lbl">Ngưỡng cao</span><p class="small">Hợp khi báo nhầm đắt (tự động tính tiền, tự động phạt). Đổi lại bỏ sót nhiều; báo rõ recall trong REPORT.</p>`:`<span class="lbl">Ngưỡng giữa</span><p class="small">Cân bằng, thường là điểm bắt đầu cho <b>đếm</b>: báo nhầm và bỏ sót bù trừ một phần. Với app đếm, chọn ngưỡng theo sai số đếm trên val. Chọn ngưỡng trên <b>val</b>, rồi giữ nguyên khi đo test.</p>`}
   $("#msT").addEventListener("input",draw);draw();
 })();
 
 /* ================= error taxonomy ================= */
 (function(){const T=[
  ["Bỏ sót vật nhỏ, ở xa",`<rect x="6" y="6" width="88" height="58" fill="var(--tint2)"/><circle cx="70" cy="22" r="4" fill="#5b7896"/><rect x="62" y="14" width="16" height="16" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="3 2"/>`,"Vật chỉ còn vài pixel sau khi resize về imgsz. Train có ít ví dụ vật xa.","Chụp thêm ảnh xa; gán nhãn cả vật nhỏ.","Tăng imgsz (640 → 960), hoặc cắt ảnh thành ô (tiling) khi suy luận.","Bảng recall theo kích thước vật (nhỏ < 1% ảnh, vừa, lớn)."],
- ["Báo nhầm trên nền",`<rect x="6" y="6" width="88" height="58" fill="var(--tint2)"/><path d="M40 60 L48 30 L56 60Z" fill="#e86a2c"/><rect x="36" y="26" width="24" height="36" fill="none" stroke="var(--bad)" stroke-width="2"/>`,"Thứ trông giống vật (cọc giao thông ↔ mũ, chai ↔ lon). Train thiếu ảnh nền có vật dễ nhầm.","Thêm ảnh không có vật nhưng có thứ dễ nhầm (ảnh nền, không có nhãn).","Tăng ngưỡng conf; thêm class cho thứ hay bị nhầm.","Ảnh có FP màu đỏ trong worst_*.jpg."],
+ ["Báo nhầm trên nền",`<rect x="6" y="6" width="88" height="58" fill="var(--tint2)"/><path d="M40 60 L48 30 L56 60Z" fill="#e86a2c"/><rect x="36" y="26" width="24" height="36" fill="none" stroke="var(--bad)" stroke-width="2"/>`,"Thứ trông giống vật (cọc giao thông ↔ mũ, chai ↔ lon). Train thiếu ảnh nền có vật dễ nhầm.","Thêm ảnh không có vật cần tìm nhưng có thứ dễ nhầm (ảnh nền, không có nhãn).","Tăng ngưỡng conf; thêm class cho thứ hay bị nhầm.","Ảnh có FP màu đỏ trong worst_*.jpg."],
  ["Sai class",`<rect x="6" y="6" width="88" height="58" fill="var(--tint2)"/><circle cx="50" cy="35" r="14" fill="#c99a74"/><rect x="32" y="17" width="36" height="36" fill="none" stroke="var(--s3)" stroke-width="2"/><text x="50" y="14" text-anchor="middle" font-size="9" fill="var(--s3)">mu?</text>`,"Hai class quá giống nhau, hoặc nhãn trong train không nhất quán.","Soát lại nhãn của hai class đó; viết luật gán rõ hơn (mũ lưỡi trai có tính không?).","Gộp hai class nếu app không cần phân biệt.","Confusion matrix (Ultralytics vẽ sẵn trong runs/)."],
  ["Box trùng",`<rect x="6" y="6" width="88" height="58" fill="var(--tint2)"/><rect x="30" y="16" width="40" height="40" fill="none" stroke="var(--s4)" stroke-width="2"/><rect x="34" y="20" width="40" height="40" fill="none" stroke="var(--bad)" stroke-width="2"/>`,"Hai box cho một vật: NMS IoU quá cao, hoặc vật bị cắt đôi bởi vật che.","Kiểm nhãn trùng trong train: hai box cùng class, IoU > 0.9.","Hạ ngưỡng IoU của NMS (ví dụ 0.7 → 0.5) rồi đo lại trên val.","Đếm bị dư so với thực tế."],
- ["Box lệch, sai kích thước",`<rect x="6" y="6" width="88" height="58" fill="var(--tint2)"/><rect x="30" y="18" width="34" height="36" fill="#5b7896" opacity=".5"/><rect x="40" y="26" width="40" height="34" fill="none" stroke="var(--warn)" stroke-width="2"/>`,"Nhãn train vẽ không đều tay (lúc sát, lúc rộng), hoặc vật bị che một phần.","Thống nhất luật vẽ box (sát mép thấy được); sửa nhãn lệch.","Dùng metric mAP50 thay vì mAP50-95 nếu app không cần box sát.","mAP50 cao nhưng mAP50-95 thấp."],
- ["Cảnh mới: tối, góc lạ",`<rect x="6" y="6" width="88" height="58" fill="#26303d"/><circle cx="50" cy="34" r="10" fill="#4b5a6b"/><rect x="36" y="20" width="28" height="30" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="3 2"/>`,"Phân phối thay đổi: test có điều kiện train không có.","Chụp thêm đúng điều kiện đó (đây là lý do tick ô \"đa dạng\").","Augmentation độ sáng, màu (hsv_v, hsv_s).","Recall thấp tập trung ở một nguồn test."]];
+ ["Box lệch, sai kích thước",`<rect x="6" y="6" width="88" height="58" fill="var(--tint2)"/><rect x="30" y="18" width="34" height="36" fill="#5b7896" opacity=".5"/><rect x="40" y="26" width="40" height="34" fill="none" stroke="var(--warn)" stroke-width="2"/>`,"Nhãn train vẽ không đều tay (lúc sát, lúc rộng), hoặc vật bị che một phần.","Thống nhất luật vẽ box (sát mép thấy được); sửa nhãn lệch.","Chọn metric theo nhu cầu app <i>trước</i> khi đo: app không cần box sát thì mAP50 là đủ; đừng đổi metric sau khi thấy số.","mAP50 cao nhưng mAP50-95 thấp."],
+ ["Cảnh mới: tối, góc lạ",`<rect x="6" y="6" width="88" height="58" fill="#26303d"/><circle cx="50" cy="34" r="10" fill="#4b5a6b"/><rect x="36" y="20" width="28" height="30" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="3 2"/>`,"Phân phối thay đổi: test có điều kiện train không có.","Chụp thêm đúng điều kiện đó cho train (đây là lý do tick ô \"đa dạng\"). Tìm lỗi này trên val; nếu đã dùng ảnh test để sửa thì test đó không còn sạch.","Augmentation độ sáng, màu (hsv_v, hsv_s).","Recall thấp tập trung ở một nguồn test."]];
   const box=$("#erTypes"),det=$("#erDet");
   T.forEach((t,i)=>{const b=h(`<button type="button"><svg viewBox="0 0 100 70">${t[1]}</svg><div><b>${t[0]}</b><span>${t[5]}</span></div></button>`);
     b.onclick=()=>{$$("button",box).forEach(x=>x.classList.remove("on"));b.classList.add("on");
@@ -1274,18 +1274,18 @@ const DIV=["Sáng và tối","Gần và xa","Nhiều góc chụp","Nền khác n
 
 /* ================= honest cards ================= */
 (function(){const C=[
- ["mAP50 0.97 trên test.","Test là 15% frame lấy ngẫu nhiên từ 3 video quay ở cổng trường.","bad","Đáng ngờ","Frame liền nhau nằm hai phía: model chỉ cần nhớ. Chia lại theo video, số sẽ thấp hơn nhiều."],
- ["Test 0.58, thấp hơn val 0.66.","Test là cổng thứ ba, chụp một ngày khác; val cùng cổng với train.","ok","Tin được","Test khó hơn val là bình thường và đáng tin: nó giống điều app gặp ngoài đời. Viết đúng như vậy."],
+ ["mAP50 0.97 trên test.","Test là 15% frame lấy ngẫu nhiên từ 3 video quay ở cổng trường.","bad","Đáng ngờ","Frame liền nhau nằm ở cả train và test: model gần như chỉ cần nhớ. Chia lại theo video rồi đo lại; số thường sẽ thấp hơn nhiều."],
+ ["Test 0.58, thấp hơn val 0.66.","Test là cổng thứ ba, chụp một ngày khác; val cùng cổng với train.","ok","Tin được","Test ở cổng mới, ngày mới khó hơn val là hợp lý: nó giống điều app gặp ngoài đời. Viết đúng như vậy, kèm ảnh sai làm bằng chứng."],
  ["Chọn epoch 37 vì test mAP cao nhất ở đó.","Rồi báo test mAP của epoch 37.","bad","Đáng ngờ","Test đã được dùng để chọn: nó thành val. Chọn epoch bằng val (best.pt), đo test một lần."],
  ["Accuracy 95%.","95% ảnh trong test là \"không có lỗi\".","warn","Chưa nói gì","Model đoán \"không có lỗi\" cho mọi ảnh cũng được 95%. Báo recall của lớp hiếm."],
  ["Recall 0.71 trên 40 ảnh test (85 vật).","Sai chủ yếu ở vật nhỏ, xem ảnh 3–5 trong docs/.","ok","Tin được","Có kích thước tập, có ví dụ lỗi, có nhóm lỗi. Thêm: test đến từ nguồn nào."],
- ["Model mới tốt hơn hẳn model cũ.","Không có bảng, không có log.","warn","Chưa đủ","Không có số và log thì không ai kiểm được. Một dòng log cho mỗi lần chạy là đủ."]];
+ ["Model mới tốt hơn hẳn model cũ.","Không có bảng, không có log.","warn","Chưa đủ","Không có số đo và log thì không ai kiểm tra lại được. Mỗi lần chạy một dòng (thay đổi gì → số val), kèm file log tool ghi ra, là đủ."]];
   const box=$("#hoCards");C.forEach(([q,ctx,k,v,ex])=>{const f=h(`<div class="flip" tabindex="0" role="button" aria-label="Lật thẻ"><div class="in"><div class="face front"><q>${q}</q><span class="small muted">${ctx}</span><span class="tap">bấm để lật ↻</span></div><div class="face back"><span class="v ${k}">${v}</span><span class="small">${ex}</span></div></div></div>`);
     const t=()=>f.classList.toggle("on");f.onclick=t;f.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}};box.appendChild(f)})})();
 
 /* ================= app forms ================= */
 (function(){const F=[
- ["Gradio","web local + link --share","",`<span class="k">import</span> gradio <span class="k">as</span> gr
+ ["Gradio","web local + link share (<code>share=True</code>)","",`<span class="k">import</span> gradio <span class="k">as</span> gr
 <span class="k">from</span> ultralytics <span class="k">import</span> YOLO
 model = YOLO(<span class="s">"models/final.pt"</span>)
 
@@ -1366,22 +1366,22 @@ YOLO(<span class="s">"models/final.pt"</span>).export(format=<span class="s">"on
     el("text",{x:X0,y:100,"font-size":12,fill:"var(--ink3)"},svg,"xanh = thấy đúng · đỏ = báo nhầm · vàng nhạt = bỏ sót");
     $("#lgFlip").textContent=flips;$("#lgFalse").textContent=falseF;$("#lgLag").textContent=first<0?"–":first-15;
     $("#lgRead").innerHTML=N===1&&M===1?`<span class="lbl">N = 1, M = 1</span><p class="small">Cảnh báo bật tắt theo từng frame: ${flips} lần trong 2 giây. Người dùng sẽ tắt app.</p>`:
-      `<span class="lbl">N = ${N}, M = ${M}</span><p class="small">${flips<=2?"Cảnh báo ổn định.":"Vẫn còn chớp."} Đổi lại trễ ${first<0?"–":first-15} frame khi người vào${first<0?" (không bao giờ bật!)":""}. Ở 30 fps, ${N} frame ≈ ${(N/30*1000).toFixed(0)} ms. Chọn N, M theo cái giá của trễ và của báo giả.</p>`}
+      `<span class="lbl">N = ${N}, M = ${M}</span><p class="small">${flips<=2?"Cảnh báo ổn định.":"Vẫn còn chớp."} Đổi lại trễ ${first<0?"–":first-15} frame khi người vào${first<0?" (không bao giờ bật!)":""}. Ở 30 fps, ${N} frame ≈ ${(N/30*1000).toFixed(0)} ms. Chọn N, M theo việc trễ một chút hay báo nhầm một lần thì tệ hơn.</p>`}
   ["lgN","lgM"].forEach(id=>$("#"+id).addEventListener("input",draw));draw();
 })();
 
 /* ================= accordions ================= */
 function acc(id,items){$("#"+id).innerHTML=items.map(([q,a])=>`<details open><summary>${q}</summary><div>${a}</div></details>`).join("")}
 acc("trAcc",[
- ["Train xong nhưng không vẽ được box nào","Thường là train quá ít epoch (warm-up 3 epoch đầu), hoặc nhãn bị bỏ qua vì sai định dạng. Xem log đầu tiên của Ultralytics: dòng <code>train: … N images, M backgrounds</code>. Nếu backgrounds gần bằng số ảnh, nhãn không được đọc."],
- ["<code>non-normalized or out of bounds coordinates</code>","Toạ độ YOLO phải chia cho chiều rộng, chiều cao ảnh, trong khoảng [0, 1]. Viết vài dòng kiểm: mọi số trong file nhãn (trừ class) nằm trong [0, 1]."],
- ["Colab: <code>CUDA out of memory</code>","Giảm <code>--batch</code> (16 → 8) hoặc <code>--imgsz</code> (640 → 512). Restart runtime để giải phóng bộ nhớ."],
+ ["Train xong nhưng không vẽ được box nào","Thường là train quá ít epoch (3 epoch đầu là warm-up mặc định), ngưỡng conf quá cao, hoặc nhãn bị bỏ qua vì sai định dạng (xem warning lúc train). Xem log đầu tiên của Ultralytics: dòng <code>train: … N images, M backgrounds</code>. Nếu backgrounds gần bằng số ảnh, nhãn không được đọc."],
+ ["<code>non-normalized or out of bounds coordinates</code>","Toạ độ YOLO phải chia cho chiều rộng, chiều cao ảnh, trong khoảng [0, 1]. Viết vài dòng kiểm: với detection, mọi số trong file nhãn (trừ class) nằm trong [0, 1] (với pose, cột visibility có thể là 2)."],
+ ["Colab: <code>CUDA out of memory</code>","Giảm <code>batch=8</code> (thay 16) hoặc <code>imgsz=512</code> (thay 640). Restart runtime để giải phóng bộ nhớ."],
  ["Colab: mất file sau khi tắt máy","Ổ của Colab xoá khi runtime kết thúc. Mount Google Drive, hoặc push lên GitHub sau mỗi bước quan trọng."],
- ["Không có GPU","Colab: Runtime → Change runtime type → T4 GPU. Kaggle: Settings → Accelerator. CPU vẫn train được với imgsz 320 và ít ảnh, chậm hơn 10–30 lần."],
+ ["Không có GPU","Colab: Runtime → Change runtime type → T4 GPU. Kaggle: Settings → Accelerator. CPU vẫn train được với model nhỏ, imgsz 320 và ít ảnh, chỉ chậm hơn nhiều."],
  ["Chữ tiếng Việt trên ảnh thành dấu ?","<code>cv2.putText</code> không vẽ được dấu. Vẽ bằng PIL với một font Unicode (ImageFont.truetype), hoặc hiện chữ trong giao diện thay vì vẽ lên ảnh."],
  ["mAP test cao bất thường (&gt; 0.95)","Kiểm tra rò rỉ: frame cùng video ở hai phía, ảnh trùng (chụp liên tiếp). Liệt kê nguồn của mỗi split và kiểm tra không có nguồn nào nằm hai phía."],
- ["Val thấp hơn test","Có thể val vẫn là nhãn nháp chưa sửa: nhãn sai làm điểm thấp. Hoặc test dễ hơn. Ghi lý do vào REPORT."],
- ["Gradio <code>--share</code> không ra link","Mạng chặn; thử lại sau, hoặc chạy local và quay màn hình. Link share sống 72 giờ, không dùng làm link nộp lâu dài."],
+ ["Val thấp hơn test","Có thể val vẫn là nhãn nháp chưa sửa: nhãn sai làm điểm thấp. Hoặc test dễ hơn, hoặc quá ít ảnh. Kiểm rồi ghi lý do có bằng chứng vào REPORT."],
+ ["Gradio <code>share=True</code> không ra link","Mạng chặn; thử lại sau, hoặc chạy local và quay màn hình. Link share hết hạn sau 1 tuần và chỉ sống khi máy bạn còn chạy app: không dùng làm link nộp."],
  ["Ảnh dọc bị nhãn lệch","Ảnh điện thoại có cờ xoay EXIF. Xoay hẳn ảnh trước khi gán nhãn (ví dụ <code>PIL.ImageOps.exif_transpose</code>), rồi vẽ nhãn lên ảnh để kiểm."],
  ["Auto-label bỏ sót nhiều","Đổi prompt cụ thể hơn (\"yellow hard hat\" thay vì \"helmet\"), hạ ngưỡng conf, thêm prompt đồng nghĩa. Vẫn phải soát tay."],
  ["Repo quá nặng, push lỗi","Không commit dataset, video, thư mục output train. Weights &gt; 50 MB: GitHub Release hoặc Hugging Face Hub, dán link."]]);
@@ -1402,9 +1402,9 @@ acc("faqAcc",[
  ["3","Model và train","Model, cấu hình chính, vì sao chọn, log ở đâu.","yolo26n fine-tune 60 epoch, imgsz 640, batch 16, T4 7 phút. Chọn n vì app chạy webcam laptop (38 ms/ảnh CPU). Log: <code>results.csv</code>, <code>runs/base/</code>.","\"Dùng YOLO train 100 epoch.\""],
  ["4","Đo trung thực","Số trên dữ liệu chưa thấy, ví dụ lỗi, mức tin cậy.","Test: 64 ảnh, 151 vật, cổng 3 ngày 2. Ở conf 0.4: recall khong_mu 0.74, precision 0.81. Bỏ sót chủ yếu người xa (ảnh 4, 9) và người đội mũ lưỡi trai bị nhận là mu (ảnh 12). Chỉ một cổng làm test: con số có thể khác ở cổng khác.","\"Model đạt mAP 0.93.\" (Trên tập nào? Sai ở đâu?)"],
  ["5","App","Làm gì với kết quả model, demo ở đâu.","Gradio: tải video → bảng số xe không mũ theo phút, cảnh báo khi &gt; 5/phút; cảnh báo chỉ bật sau 5 frame liền. Demo: <code>docs/demo.gif</code> (32 giây, có một ca sai).","\"App hiển thị bounding box.\""],
- ["6","Thử nghiệm thêm (tuỳ chọn)","Đổi một thứ, cùng tập đo, kết quả.","Thêm 120 ảnh chiều tối vào train: val 0.61 → 0.66; test chỉ đo cho model cuối. yolo26s +0.02 val nhưng chậm 2.5×, không chọn.","\"Thử nhiều model, model s tốt nhất.\""],
+ ["6","Thử nghiệm thêm (tuỳ chọn)","Đổi một thứ, cùng tập đo, kết quả.","Thêm 120 ảnh chiều tối vào train: val mAP50 0.61 → 0.66; test chỉ đo cho model cuối. yolo26s +0.02 val nhưng chậm 2.5×, không chọn.","\"Thử nhiều model, model s tốt nhất.\""],
  ["7","Hạn chế và bước tiếp","Model hỏng ở đâu, một tuần nữa làm gì.","Chưa có ảnh mưa và ban đêm; người ở xa &lt; 20 px gần như bị bỏ sót. Một tuần nữa: quay thêm 2 buổi tối, thử imgsz 960.","\"Cần thêm dữ liệu.\""],
- ["8","Cách chạy lại","Lệnh copy được, weights ở đâu.","<code>pip install -r requirements.txt</code> → tải <code>final.pt</code> từ link Release → <code>python app.py --weights final.pt</code>.","Trống, hoặc \"chạy file notebook\"."]];
+ ["8","Cách chạy lại","Lệnh copy được, weights ở đâu.","<code>pip install -r requirements.txt</code> → tải <code>final.pt</code> từ link Release vào <code>models/</code> → <code>python app.py</code> (app đọc <code>models/final.pt</code>).","Trống, hoặc \"chạy file notebook\"."]];
   const L=$("#rpSecs"),E=$("#rpEx");R.forEach((r,i)=>{const b=h(`<button type="button"><i>${r[0]}</i><span>${r[1]}</span></button>`);b.onclick=()=>{$$("button",L).forEach(x=>x.classList.toggle("on",x===b));E.innerHTML=`<div class="card"><span class="lbl">Mục ${r[0]} · ${r[1]}</span>${r[2]}</div><div class="good"><b class="k">Tốt</b>${r[3]}</div><div class="weak"><b class="k">Chưa đạt</b>${r[4]}</div>`};L.appendChild(b);if(!i)b.click()})})();
 
 /* ================= rubric self-score ================= */

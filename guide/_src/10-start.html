@@ -29,7 +29,7 @@
         <i style="background:var(--s6)">4</i><span><b>App dùng model</b>, có demo</span>
         <i style="background:var(--s8)">5</i><span><b>REPORT.md</b> kể lại cả hành trình</span>
       </div>
-      <div class="free"><span>Không bắt buộc công nghệ nào.</span><span class="pill" style="--c:var(--s7);--ct:var(--s7t)">trang 4 có công thức cho vài công cụ</span></div>
+      <div class="free"><span>Không bắt buộc công nghệ nào.</span><span class="pill" style="--c:var(--s7);--ct:var(--s7t)">mục Train có công thức cho vài công cụ</span></div>
     </div>
     <svg class="journey" viewBox="0 0 560 470" role="img" aria-label="Hành trình bảy chặng, bấm để mở">
       <path class="flow" d="M70 70 C 220 40, 330 40, 480 80 S 470 200, 330 220 S 80 230, 90 330 S 260 440, 480 400" fill="none" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
@@ -136,8 +136,8 @@
       <div style="display:flex;gap:calc(var(--u)*.8);align-items:center;margin-top:calc(var(--u)*.9)"><button class="btn" id="sCopy">Copy vào REPORT</button><div class="score" id="sScore"></div></div></div>
     <div class="body c3" style="gap:calc(var(--u)*1.1)">
       <div class="card tint"><h4>Vì sao cần một con số?</h4><p class="small">Không có thước đo thì "model tốt hơn" chỉ là cảm giác. Con số cũng nói metric nào quan trọng: app cảnh báo an toàn cần <b>recall</b> cao (đừng bỏ sót); app tính tiền cần <b>precision</b> cao (đừng tính nhầm).</p></div>
-      <div class="card tint"><h4>Chọn metric theo cái giá của lỗi</h4><p class="small">Bỏ sót đắt hơn báo nhầm → recall. Báo nhầm đắt hơn → precision. Cả hai ngang nhau → F1 hoặc mAP. Đếm → sai số đếm trung bình mỗi ảnh.</p></div>
-      <div class="card tint"><h4>Ngưỡng là của bạn</h4><p class="small">Không có ngưỡng đúng cho cả lớp. Một app nhắc ngồi thẳng lưng có thể chấp nhận 0.7; một app báo người ngã cần cao hơn nhiều. Viết lý do vào REPORT.</p></div>
+      <div class="card tint"><h4>Chọn metric theo cái giá của lỗi</h4><p class="small">Bỏ sót đắt hơn báo nhầm → recall. Báo nhầm đắt hơn → precision. Cả hai ngang nhau → F1 ở một ngưỡng; so hai detector → mAP. Segmentation → mask IoU. Keypoints → sai số vị trí hoặc OKS. Đếm → MAE: trung bình |đếm − thật| mỗi ảnh.</p></div>
+      <div class="card tint"><h4>Ngưỡng là của bạn</h4><p class="small">Không có ngưỡng đúng cho cả lớp. Một app nhắc ngồi thẳng lưng có thể chấp nhận recall 0.7; một app báo người ngã cần recall cao hơn nhiều. Viết lý do vào REPORT.</p></div>
     </div>
   </div>
 </section>
@@ -154,7 +154,7 @@
     #task .cost{letter-spacing:.15em;color:var(--s1)}
   </style>
   <div class="head"><div><div class="kick"><b>1</b>Ý tưởng</div><h2>Cùng một ảnh, năm kiểu đầu ra. App cần kiểu nào?</h2>
-    <p class="lede">Chọn kiểu đơn giản nhất đủ cho app. Mỗi bậc lên (nhãn ảnh → box → mask) làm việc gán nhãn đắt hơn nhiều.</p></div></div>
+    <p class="lede">Chọn kiểu đơn giản nhất đủ cho app. Đi từ nhãn cả ảnh sang box rồi sang mask, công gán nhãn tăng lên nhiều.</p></div></div>
   <div class="body c12">
     <div class="col">
       <div class="tabs chips" id="taskTabs"></div>

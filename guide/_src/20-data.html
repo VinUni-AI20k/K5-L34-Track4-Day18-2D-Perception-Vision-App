@@ -15,7 +15,7 @@
     #collect .meter i{display:block;height:100%;background:var(--s2);width:0;transition:width .3s}
   </style>
   <div class="head"><div><div class="kick"><b>2</b>Dữ liệu</div><h2>Ít ảnh mà đa dạng tốt hơn nhiều ảnh giống nhau.</h2>
-    <p class="lede">Kéo thanh trượt để xem dataset của bạn được chia thế nào. "Nguồn" là một video, một buổi chụp, một địa điểm: mọi ảnh của một nguồn phải nằm cùng một phía.</p></div></div>
+    <p class="lede">Kéo thanh trượt để xem dataset của bạn được chia thế nào. "Nguồn" là một video, một buổi chụp, một địa điểm: mọi ảnh của cùng một nguồn phải nằm trong cùng một split.</p></div></div>
   <div class="body c2">
     <div class="col">
       <div class="range"><span>Số nguồn</span><input type="range" id="cSrc" min="1" max="12" value="5"><output id="cSrcO">5</output></div>
@@ -24,7 +24,7 @@
       <div class="range"><span>Vật mỗi ảnh</span><input type="range" id="cObj" min="1" max="10" value="2"><output id="cObjO">2</output></div>
       <div class="bins"><div class="bin train"><b id="cTr">0</b><span>train · <i id="cTrS"></i></span></div><div class="bin val"><b id="cVa">0</b><span>val · <i id="cVaS"></i></span></div><div class="bin test"><b id="cTe">0</b><span>test · <i id="cTeS"></i></span></div></div>
       <div class="warns" id="cWarn"></div>
-      <p class="toy">Chia theo nguồn, khoảng 70 / 15 / 15. Vật mỗi class tính như thể các class chia đều; thực tế hiếm khi đều, nên đếm lại sau khi gán nhãn.</p>
+      <p class="toy">Chia theo nguồn, khoảng 70 / 15 / 15. Vật mỗi class tính như thể các class chia đều; thực tế hiếm khi đều, nên đếm lại sau khi gán nhãn. Chia split trước, rồi mới augmentation, và chỉ augmentation trên train.</p>
     </div>
     <div class="col">
       <div class="card div"><span class="lbl">Đa dạng: tick những gì dataset của bạn có</span>
@@ -73,7 +73,7 @@
     #label .flow span{background:var(--board);border:1px solid var(--line);border-radius:.45em;padding:.25em .6em}
     #label .flow b{color:var(--s3)}
   </style>
-  <div class="head"><div><div class="kick"><b>3</b>Nhãn</div><h2>Nhãn nháp từ model lớn luôn có lỗi. Bạn tìm được cả 4 không?</h2>
+  <div class="head"><div><div class="kick"><b>3</b>Nhãn</div><h2>Nhãn nháp từ model lớn gần như luôn có lỗi. Bạn tìm được cả 4 không?</h2>
     <p class="lede">Nhãn cần có: <b style="color:var(--s5)">mu</b> (đội mũ bảo hộ) và <b style="color:var(--s2)">khong_mu</b>. Bấm vào box sai, hoặc vào chỗ thiếu box.</p></div></div>
   <div class="body c31">
     <div class="col">
@@ -99,7 +99,7 @@
     #format .bugs{display:flex;flex-direction:column;gap:.35em}
   </style>
   <div class="head"><div><div class="kick"><b>3</b>Nhãn</div><h2>Kéo chuột để vẽ một box. Cùng một box, mỗi tool ghi một kiểu.</h2>
-    <p class="lede">Ảnh 640 × 480. Bug định dạng không làm code báo lỗi: nó chỉ làm model học sai, và mAP thấp mà không ai biết vì sao.</p></div></div>
+    <p class="lede">Ảnh 640 × 480. Nhiều bug định dạng không làm code báo lỗi: model vẫn train, chỉ học sai, và mAP thấp mà không ai biết vì sao. Luôn vẽ nhãn lên ảnh để kiểm.</p></div></div>
   <div class="body c12">
     <div class="col">
       <div class="canvas"><svg class="fig" id="fmSvg" viewBox="0 0 640 480" role="img" aria-label="Vẽ box trên ảnh 640 × 480"></svg></div>
@@ -117,7 +117,7 @@
         <label class="check"><input type="checkbox" id="fmBugCenter"><span>Ghi góc trái trên, tool đọc như tâm (xywh ↔ cxcywh)</span></label>
         <label class="check"><input type="checkbox" id="fmBugSwap"><span>Ảnh dọc bị xoay khi đọc (EXIF), nhãn thì không</span></label>
       </div><p class="small" id="fmBugMsg" style="margin:.6em 0 0"></p></div>
-      <div class="callout"><b class="k">Classification</b>Không có file nhãn: mỗi class một thư mục, <code>train/meo/…jpg</code>, <code>train/cho/…jpg</code>.</div>
+      <div class="callout"><b class="k">Classification</b>Với Ultralytics hoặc torchvision ImageFolder, không cần file nhãn: mỗi class một thư mục, <code>train/meo/…jpg</code>, <code>train/cho/…jpg</code>.</div>
     </div>
   </div>
 </section>

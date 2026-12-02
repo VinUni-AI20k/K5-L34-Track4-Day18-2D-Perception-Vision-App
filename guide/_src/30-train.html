@@ -16,11 +16,11 @@
       </div>
       <div class="chips" id="trInit"><button class="chip on" data-v="pre">Fine-tune từ weights có sẵn</button><button class="chip" data-v="scratch">Train từ đầu (random)</button><button class="chip" data-v="aug">Fine-tune + augmentation mạnh</button></div>
       <div class="plot"><svg class="fig" id="trSvg" viewBox="0 0 760 330" role="img" aria-label="Đường cong loss và mAP theo epoch"></svg></div>
-      <p class="toy" style="margin:0">Số minh hoạ từ một mô hình đồ chơi, không phải kết quả thật. Hình dạng đường cong là thứ cần nhớ.</p>
+      <p class="toy" style="margin:0">Số minh hoạ từ một mô phỏng, không phải kết quả thật. Hình dạng đường cong là thứ cần nhớ.</p>
     </div>
     <div class="col">
       <div class="card read"><span class="lbl">Đọc đồ thị</span><div id="trRead"></div></div>
-      <div class="callout warn"><b class="k">Thật, đo trong lab này</b>Fine-tune YOLO26n, 3 epoch trên CPU: score cao nhất 0.003, không vẽ được box nào. 30 epoch: test mAP50 0.26. Không phải code hỏng: là warm-up.</div>
+      <div class="callout warn"><b class="k">Thật, đo trong lab này</b>Fine-tune YOLO26n, 3 epoch trên CPU: score cao nhất 0.003, không vẽ được box nào. 30 epoch: test mAP50 0.26. Không phải code hỏng: 3 epoch vẫn nằm trọn trong giai đoạn warm-up mặc định (<code>warmup_epochs=3</code>), model chưa kịp học.</div>
       <div class="callout"><b class="k">Chọn epoch thế nào</b>Đừng chọn bằng tập test. Lấy epoch tốt nhất trên <b>val</b> (Ultralytics tự giữ <code>best.pt</code> theo val).</div>
     </div>
   </div>
@@ -48,7 +48,7 @@ print(metrics.box.map50, metrics.box.map)
 
 r = model(<span class="s">"anh.jpg"</span>)[<span class="n">0</span>]                    <span class="c"># dùng trong app</span>
 <span class="k">for</span> b <span class="k">in</span> r.boxes: print(r.names[int(b.cls)], float(b.conf))</pre>
-      <div class="side"><div class="card tint"><h4>Hợp khi</h4><p class="small">Detection, segmentation, keypoint với nhãn định dạng YOLO.</p></div>
+      <div class="side"><div class="card tint"><h4>Hợp khi</h4><p class="small">Detection, segmentation, keypoint với nhãn định dạng YOLO. Đổi task thì đổi cả định dạng nhãn (pose cần <code>kpt_shape</code> trong data.yaml) và cách đọc kết quả trong app.</p></div>
         <div class="callout"><b class="k">data.yaml</b><code>path</code>, <code>train</code>, <code>val</code>, <code>test</code>, <code>names</code>. Đường dẫn tuyệt đối cho Colab đỡ lỗi.</div></div>
     </div>
     <div class="rc" data-r="torchvision · classification (fine-tune)">
@@ -65,7 +65,7 @@ opt = torch.optim.AdamW(m.parameters(), lr=<span class="n">3e-4</span>)
         loss = torch.nn.functional.cross_entropy(m(x), y)
         opt.zero_grad(); loss.backward(); opt.step()</pre>
       <div class="side"><div class="card tint"><h4>Hợp khi</h4><p class="small">Mỗi ảnh một nhãn: loại rác, lá bệnh hay khoẻ, món ăn. Gán nhãn nhanh nhất: chỉ cần chia thư mục.</p></div>
-        <div class="callout"><b class="k">Nhớ</b>Thêm vòng đo trên <code>data/val</code> mỗi epoch, giữ model tốt nhất theo val.</div></div>
+        <div class="callout"><b class="k">Nhớ</b>Thêm vòng đo trên <code>data/val</code> mỗi epoch (<code>m.eval()</code> + <code>torch.no_grad()</code>, rồi <code>m.train()</code> lại), lưu checkpoint tốt nhất theo val và dùng nó để đo test.</div></div>
     </div>
     <div class="rc" data-r="Hugging Face · classification / detection">
 <pre class="code"><span class="k">from</span> transformers <span class="k">import</span> AutoImageProcessor, AutoModelForImageClassification
@@ -90,10 +90,10 @@ model = AutoModelForImageClassification.from_pretrained(
     </div>
     <div class="rc" data-r="Không train · zero-shot so sánh">
       <div class="card"><h3>Model zero-shot là baseline, không phải bài nộp</h3>
-        <p>YOLO-World, Grounding DINO, CLIP, SAM có thể chạy với câu prompt, không cần train. Dùng chúng để:</p>
+        <p>YOLO-World, Grounding DINO, CLIP, SAM 3 nhận text prompt, không cần train (SAM và SAM 2 nhận point hoặc box). Dùng chúng để:</p>
         <ul class="t"><li>làm <b>nhãn nháp</b> (rồi sửa tay);</li><li>làm <b>baseline</b>: model bạn train có hơn zero-shot không, trên cùng tập test? Kết quả nào cũng là một phát hiện đáng viết.</li></ul></div>
       <div class="side"><div class="callout bad"><b class="k">Không đạt</b>App chỉ gọi model zero-shot, không train gì: thiếu mục "model bạn tự train".</div>
-        <div class="callout ok"><b class="k">Bonus</b>Bảng so sánh công bằng: zero-shot vs model của bạn, cùng tập test, cùng ngưỡng.</div></div>
+        <div class="callout ok"><b class="k">Bonus</b>Bảng so sánh công bằng: zero-shot vs model của bạn, cùng tập test; ngưỡng của mỗi model chọn riêng trên val.</div></div>
     </div>
   </div>
 </section>
@@ -122,7 +122,7 @@ model = AutoModelForImageClassification.from_pretrained(
           <tr><td>s_model</td><td>yolo26s</td><td class="n">0.68</td><td class="n">–</td><td class="n">95</td></tr>
           <tr class="sel"><td>final</td><td>more_night + yolo26n</td><td class="n">0.66</td><td class="n">0.58</td><td class="n">38</td></tr>
         </tbody></table>
-      <p class="toy" style="margin:0">Bảng ví dụ. Cột test chỉ điền một lần, cho model đã chốt bằng val. Một file CSV hoặc bảng trong REPORT là đủ làm log.</p>
+      <p class="toy" style="margin:0">Bảng ví dụ. Cột test chỉ điền một lần, cho model đã chốt bằng val. File CSV do tool ghi ra (ví dụ <code>results.csv</code>) hoặc output của lệnh đo là đủ làm log; bảng gõ tay thì chưa.</p>
       <div class="callout"><b class="k">Vì sao chọn final là n chứ không phải s?</b>s cao hơn 0.02 trên val nhưng chậm gấp 2.5 lần; app chạy webcam cần &lt; 50 ms. Lý do như vậy đáng điểm hơn một con số cao.</div>
     </div>
     <div class="col q" id="expQuiz"></div>
@@ -139,7 +139,7 @@ model = AutoModelForImageClassification.from_pretrained(
     #measure .grid3 span{font-size:calc(var(--u)*.95);color:var(--ink3)}
   </style>
   <div class="head"><div><div class="kick"><b>5</b>Đo</div><h2>Một model, nhiều con số: tuỳ bạn đặt ngưỡng confidence ở đâu.</h2>
-    <p class="lede">Mỗi chấm là một dự đoán, xếp theo confidence. <b style="color:var(--ok)">Xanh</b> = trúng một vật thật, <b style="color:var(--bad)">đỏ</b> = báo nhầm. 24 vật thật trong tập test. Kéo ngưỡng.</p></div></div>
+    <p class="lede">Mỗi chấm là một dự đoán, xếp theo confidence. <b style="color:var(--ok)">Xanh</b> = trúng một vật thật, <b style="color:var(--bad)">đỏ</b> = báo nhầm. 24 vật thật trong tập test. Với detection, &ldquo;trúng&rdquo; nghĩa là đúng class và IoU với box thật ≥ 0.5. Kéo ngưỡng.</p></div></div>
   <div class="body c31">
     <div class="col">
       <div class="range"><span>Ngưỡng conf</span><input type="range" id="msT" min="0.05" max="0.95" step="0.01" value="0.5"><output id="msTO"></output></div>
@@ -149,8 +149,8 @@ model = AutoModelForImageClassification.from_pretrained(
     <div class="col">
       <div class="card"><div class="stats"><div class="stat"><b id="msP"></b><span>precision = TP / (TP + FP)</span></div><div class="stat"><b id="msR"></b><span>recall = TP / số vật thật</span></div></div></div>
       <div class="card tint" id="msWhich"></div>
-      <div class="callout"><b class="k">mAP</b>Tóm cả đường cong thành một số: tốt để so hai model, không nói app nên đặt ngưỡng nào. App chạy ở <b>một</b> ngưỡng: báo P và R ở ngưỡng đó.</div>
-      <p class="toy" style="margin:0">Dữ liệu đồ chơi, cố định.</p>
+      <div class="callout"><b class="k">mAP</b>AP tóm cả đường cong của một class thành một số; mAP là trung bình qua các class (mAP50: IoU ≥ 0.5; mAP50-95: trung bình qua IoU 0.5 → 0.95). Ghi rõ biến thể. Nó tốt để so hai model, không nói app nên đặt ngưỡng nào. App chạy ở <b>một</b> ngưỡng: báo P và R ở ngưỡng đó.</div>
+      <p class="toy" style="margin:0">Dữ liệu minh hoạ, cố định.</p>
     </div>
   </div>
 </section>
@@ -173,7 +173,7 @@ model = AutoModelForImageClassification.from_pretrained(
   <div class="body c2">
     <div class="types" id="erTypes"></div>
     <div class="col"><div class="card det" id="erDet" style="flex:1"></div>
-      <div class="callout ok"><b class="k">REPORT mục 4</b>2–4 ảnh sai thật của model bạn, mỗi ảnh một câu: loại lỗi gì, đoán vì sao. Cách nhanh: chạy model trên test, xếp ảnh theo số lỗi, xem 8 ảnh tệ nhất.</div></div>
+      <div class="callout ok"><b class="k">REPORT mục 4</b>2–4 ảnh sai thật của model bạn, mỗi ảnh một câu: loại lỗi gì, đoán vì sao. Cách nhanh: chạy model trên val, xếp ảnh theo số lỗi, xem 8 ảnh tệ nhất. Ảnh sai trên test chỉ xem sau khi đã chốt model, để viết REPORT, không để chỉnh tiếp.</div></div>
   </div>
 </section>
 
